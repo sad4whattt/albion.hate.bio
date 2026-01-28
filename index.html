@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Albion Online Meta Builds 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <style>
+        :root {
+            --bg-primary: #0a0a0b;
+            --bg-secondary: #141416;
+            --bg-card: #1a1a1d;
+            --bg-elevated: #222226;
+            --border-subtle: #2a2a2e;
+            --border-default: #3a3a40;
+            --border-hover: #4a4a52;
+
+            --text-primary: #f5f5f7;
+            --text-secondary: #a0a0a8;
+            --text-muted: #6b6b74;
+            --text-accent: #ffd700;
+
+            --accent-gold: #d4af37;
+            --accent-gold-light: #f0d878;
+            --accent-gold-dark: #b8960c;
+            --accent-glow: rgba(212, 175, 55, 0.3);
+
+            --warrior: #c0392b;
+            --warrior-glow: rgba(192, 57, 43, 0.4);
+            --hunter: #27ae60;
+            --hunter-glow: rgba(39, 174, 96, 0.4);
+            --mage: #8e44ad;
+            --mage-glow: rgba(142, 68, 173, 0.4);
+            --healer: #f39c12;
+            --healer-glow: rgba(243, 156, 18, 0.4);
+
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+
+            --transition-fast: 150ms ease;
+            --transition-base: 250ms ease;
+            --transition-slow: 350ms ease;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family:
+                "Inter",
+                -apple-system,
+                BlinkMacSystemFont,
+                sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .site-header {
+            background: linear-gradient(180deg,
+                    var(--bg-secondary) 0%,
+                    var(--bg-primary) 100%);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: var(--space-xl) var(--space-lg);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .site-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 100%;
+            background: radial-gradient(ellipse at center,
+                    var(--accent-glow) 0%,
+                    transparent 70%);
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .logo-text {
+            font-family: "Cinzel Decorative", serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin: 0 0 var(--space-sm) 0;
+            letter-spacing: 0.05em;
+            text-shadow: 0 2px 20px rgba(212, 175, 55, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-family: "Cinzel", serif;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-bar {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: var(--space-md) var(--space-lg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .filter-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: var(--space-md);
+            width: 100%;
+        }
+
+        .filter-group-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .filter-label {
+            font-family: "Cinzel", serif;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: var(--space-xs);
+        }
+
+        .filter-btn {
+            font-family: "Inter", sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-default);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+            border-radius: 6px;
+        }
+
+        .filter-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.05),
+                    transparent);
+            transition: left 0.5s ease;
+        }
+
+        .filter-btn:hover::before {
+            left: 100%;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg,
+                    var(--accent-gold-dark),
+                    var(--accent-gold));
+            border-color: var(--accent-gold);
+            color: #0a0a0b;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .filter-btn.active:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .main-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: var(--space-xl) var(--space-lg);
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .results-count {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .results-count strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .builds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: var(--space-xl);
+        }
+
+        .build-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all var(--transition-slow);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .build-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--border-default);
+            transition: all var(--transition-base);
+        }
+
+        .build-card.warrior::before {
+            background: var(--warrior);
+            box-shadow: 0 0 10px var(--warrior-glow);
+        }
+
+        .build-card.hunter::before {
+            background: var(--hunter);
+            box-shadow: 0 0 10px var(--hunter-glow);
+        }
+
+        .build-card.mage::before {
+            background: var(--mage);
+            box-shadow: 0 0 10px var(--mage-glow);
+        }
+
+        .build-card.healer::before {
+            background: var(--healer);
+            box-shadow: 0 0 10px var(--healer-glow);
+        }
+
+        .build-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .build-card:hover::before {
+            height: 4px;
+        }
+
+        .card-header {
+            padding: var(--space-lg);
+            background: linear-gradient(180deg,
+                    var(--bg-elevated) 0%,
+                    var(--bg-card) 100%);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .card-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: var(--space-md);
+            margin-bottom: var(--space-sm);
+        }
+
+        .build-title {
+            font-family: "Cinzel", serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .build-badges {
+            display: flex;
+            gap: var(--space-xs);
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            border: 1px solid;
+        }
+
+        .badge-pve {
+            color: #7ee787;
+            background: rgba(126, 231, 135, 0.1);
+            border-color: rgba(126, 231, 135, 0.3);
+        }
+
+        .badge-pvp {
+            color: #fca5a5;
+            background: rgba(252, 165, 165, 0.1);
+            border-color: rgba(252, 165, 165, 0.3);
+        }
+
+        .badge-ganking {
+            color: #c084fc;
+            background: rgba(192, 132, 252, 0.1);
+            border-color: rgba(192, 132, 252, 0.3);
+        }
+
+        .badge-group {
+            color: #60a5fa;
+            background: rgba(96, 165, 250, 0.1);
+            border-color: rgba(96, 165, 250, 0.3);
+        }
+
+        .badge-solo {
+            color: #fbbf24;
+            background: rgba(251, 191, 36, 0.1);
+            border-color: rgba(251, 191, 36, 0.3);
+        }
+
+        .badge-tank {
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .badge-healer {
+            color: #f472b6;
+            background: rgba(244, 114, 182, 0.1);
+            border-color: rgba(244, 114, 182, 0.3);
+        }
+
+        .badge-mists {
+            color: #a78bfa;
+            background: rgba(167, 139, 250, 0.1);
+            border-color: rgba(167, 139, 250, 0.3);
+        }
+
+        .badge-cd {
+            color: #fb923c;
+            background: rgba(251, 146, 60, 0.1);
+            border-color: rgba(251, 146, 60, 0.3);
+        }
+
+        .badge-hg {
+            color: #f87171;
+            background: rgba(248, 113, 113, 0.1);
+            border-color: rgba(248, 113, 113, 0.3);
+        }
+
+        .badge-zvz {
+            color: #34d399;
+            background: rgba(52, 211, 153, 0.1);
+            border-color: rgba(52, 211, 153, 0.3);
+        }
+
+        .class-indicator {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-top: var(--space-sm);
+        }
+
+        .class-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .warrior .class-icon {
+            background: var(--warrior-glow);
+        }
+
+        .hunter .class-icon {
+            background: var(--hunter-glow);
+        }
+
+        .mage .class-icon {
+            background: var(--mage-glow);
+        }
+
+        .healer .class-icon {
+            background: var(--healer-glow);
+        }
+
+        .class-name {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        .equipment-section {
+            padding: var(--space-lg);
+            flex: 1;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+        }
+
+        .slot {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .slot-visual {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-primary);
+            border: 2px solid var(--border-default);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            transition: all var(--transition-base);
+            overflow: hidden;
+        }
+
+        .slot-visual::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                    rgba(255, 255, 255, 0.05) 0%,
+                    transparent 50%);
+            pointer-events: none;
+        }
+
+        .slot-visual.empty {
+            opacity: 0.4;
+            border-style: dashed;
+        }
+
+        .slot-visual img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+            transition: transform var(--transition-base);
+        }
+
+        .slot:hover .slot-visual {
+            border-color: var(--border-hover);
+            transform: scale(1.05);
+        }
+
+        .slot:hover .slot-visual img {
+            transform: scale(1.1);
+        }
+
+        .slot-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-align: center;
+        }
+
+        .slot-name {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-align: center;
+            max-width: 85px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .price-tag {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            padding: var(--space-sm) var(--space-md);
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 6px;
+            margin: 0 var(--space-lg) var(--space-md);
+        }
+
+        .price-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .price-value {
+            font-family: "Cinzel", serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+        }
+
+        .price-value.loading {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .price-value.unknown {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .pros-cons {
+            padding: 0 var(--space-lg) var(--space-lg);
+        }
+
+        .pros-cons-title {
+            font-family: "Cinzel", serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--space-sm);
+        }
+
+        .pros-cons-grid {
+            display: grid;
+            gap: var(--space-sm);
+        }
+
+        .pc-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .pc-icon {
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .pc-icon.pro {
+            background: rgba(39, 174, 96, 0.2);
+            color: #2ecc71;
+        }
+
+        .pc-icon.con {
+            background: rgba(192, 57, 43, 0.2);
+            color: #e74c3c;
+        }
+
+        .pc-text {
+            color: var(--text-secondary);
+            flex: 1;
+        }
+
+        .site-footer {
+            text-align: center;
+            padding: var(--space-2xl) var(--space-lg);
+            border-top: 1px solid var(--border-subtle);
+            margin-top: var(--space-2xl);
+        }
+
+        .footer-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer-link {
+            color: var(--accent-gold);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-link:hover {
+            color: var(--accent-gold-light);
+        }
+
+        @media (max-width: 768px) {
+            .builds-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                gap: var(--space-sm);
+            }
+
+            .filter-section {
+                gap: var(--space-sm);
+            }
+
+            .filter-group-wrapper {
+                width: 100%;
+            }
+
+            .filter-group {
+                gap: var(--space-xs);
+            }
+
+            .filter-btn {
+                padding: 0.4rem 0.75rem;
+                font-size: 0.75rem;
+            }
+
+            .equipment-grid {
+                gap: var(--space-sm);
+            }
+
+            .slot-visual {
+                width: 56px;
+                height: 56px;
+            }
+
+            .slot-visual img {
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .loading-text {
+            background: linear-gradient(90deg,
+                    var(--text-muted) 25%,
+                    var(--text-secondary) 50%,
+                    var(--text-muted) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--space-2xl);
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: var(--space-md);
+            opacity: 0.5;
+        }
+
+        .empty-state-title {
+            font-family: "Cinzel", serif;
+            font-size: 1.25rem;
+            margin-bottom: var(--space-sm);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <h1 class="logo-text">⚔️ Albion Meta Builds</h1>
+        <p class="subtitle">The Ultimate Build Guide for 2026</p>
+    </header>
+
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <div class="filter-section">
+                <div class="filter-group-wrapper">
+                    <span class="filter-label">Content Type</span>
+                    <div class="filter-group" id="content-filters">
+                        <button class="filter-btn active" hx-get="/filtered-builds?type=all" hx-target="#buildGrid"
+                            hx-swap="innerHTML" hx-trigger="click"
+                            hx-on::after-request="this.classList.add('active'); document.querySelectorAll('.filter-btn').forEach(b => { if (b !== this) b.classList.remove('active') }); updateCount()">
+                            All
+                        </button>
+                        <button class="filter-btn" hx-get="/filtered-builds?type=PvE" hx-target="#buildGrid"
+                            hx-swap="innerHTML" hx-trigger="click"
+                            hx-on::after-request="this.classList.add('active'); document.querySelectorAll('.filter-btn').forEach(b => { if (b !== this) b.classList.remove('active') }); updateCount()">
+                            PvE
+                        </button>
+                        <button class="filter-btn" hx-get="/filtered-builds?type=Solo%20PvP" hx-target="#buildGrid"
+                            hx-swap="innerHTML" hx-trigger="click"
+                            hx-on::after-request="this.classList.add('active'); document.querySelectorAll('.filter-btn').forEach(b => { if (b !== this) b.classList.remove('active') }); updateCount()">
+                            Solo PvP
+                        </button>
+                        <button class="filter-btn" hx-get="/filtered-builds?type=Group%20PvP" hx-target="#buildGrid"
+                            hx-swap="innerHTML" hx-trigger="click"
+                            hx-on::after-request="this.classList.add('active'); document.querySelectorAll('.filter-btn').forEach(b => { if (b !== this) b.classList.remove('active') }); updateCount()">
+                            Group PvP
+                        </button>
+                        <button class="filter-btn" hx-get="/filtered-builds?type=Ganking" hx-target="#buildGrid"
+                            hx-swap="innerHTML" hx-trigger="click"
+                            hx-on::after-request="this.classList.add('active'); document.querySelectorAll('.filter-btn').forEach(b => { if (b !== this) b.classList.remove('active') }); updateCount()">
+                            Ganking
+                        </button>
+                        <button class="filter-btn" hx-get="/filtered-builds?type=Mists" hx-target="#buildGrid"
+                            hx-swap="innerHTML" hx-trigger="click"
+                            hx-on::after-request="this.classList.add('active'); document.querySelectorAll('.filter-btn').forEach(b => { if (b !== this) b.classList.remove('active') }); updateCount()">
+                            Mists
+                        </button>
+                        <button class="filter-btn" hx-get="/filtered-builds?type=Corrupted" hx-target="#buildGrid"
+                            hx-swap="innerHTML" hx-trigger="click"
+                            hx-on::after-request="this.classList.add('active'); document.querySelectorAll('.filter-btn').forEach(b => { if (b !== this) b.classList.remove('active') }); updateCount()">
+                            Corrupted
+                        </button>
+                        <button class="filter-btn" hx-get="/filtered-builds?type=Hellgate" hx-target="#buildGrid"
+                            hx-swap="innerHTML" hx-trigger="click"
+                            hx-on::after-request="this.classList.add('active'); document.querySelectorAll('.filter-btn').forEach(b => { if (b !== this) b.classList.remove('active') }); updateCount()">
+                            Hellgates
+                        </button>
+                        <button class="filter-btn" hx-get="/filtered-builds?type=ZvZ" hx-target="#buildGrid"
+                            hx-swap="innerHTML" hx-trigger="click"
+                            hx-on::after-request="this.classList.add('active'); document.querySelectorAll('.filter-btn').forEach(b => { if (b !== this) b.classList.remove('active') }); updateCount()">
+                            ZvZ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="results-header">
+            <span class="results-count">Showing <strong id="count-display">0</strong> builds</span>
+        </div>
+        <div class="builds-grid" id="buildGrid">
+            <!-- Builds load here -->
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-text">
+            Prices fetched from
+            <a href="https://www.albion-online-data.com/" class="footer-link" target="_blank">Albion Online Data
+                Project</a>
+        </p>
+    </footer>
+
+    <script>
+
+        // Price fetching
+        async function fetchPrices() {
+            const allItemIds = new Set();
+
+            // Fetch builds from server to get current items
+            try {
+                const response = await fetch('/api/builds');
+                const builds = await response.json();
+
+                builds.forEach((build) => {
+                    [
+                        build.main,
+                        build.off,
+                        build.head,
+                        build.armor,
+                        build.shoe,
+                        build.cape,
+                    ].forEach((itemName) => {
+                        if (itemName && items[itemName]) {
+                            allItemIds.add(items[itemName]);
+                        }
+                    });
+                });
+            } catch (error) {
+                console.error("Failed to fetch builds for price calculation:", error);
+                return;
+            }
+
+            const idString = Array.from(allItemIds).join(",");
+            if (!idString) return;
+
+            const apiUrl = `https://west.albion-online-data.com/api/v2/stats/prices/${idString}?locations=Caerleon,Black_Market,Bridgewatch,Fort_Sterling,Lymhurst,Martlock,Thetford&qualities=1`;
+
+            try {
+                const response = await fetch(apiUrl);
+                if (!response.ok) throw new Error("API Error");
+                const data = await response.json();
+
+                const priceMap = {};
+                data.forEach((entry) => {
+                    const id = entry.item_id;
+                    const price = entry.sell_price_min;
+                    if (price > 0) {
+                        if (!priceMap[id] || price < priceMap[id]) {
+                            priceMap[id] = price;
+                        }
+                    }
+                });
+
+                // Fetch current builds again to ensure we have the latest
+                const buildsResponse = await fetch('/api/builds');
+                const builds = await buildsResponse.json();
+
+                builds.forEach((build, index) => {
+                    let totalCost = 0;
+                    let unknown = false;
+                    [
+                        build.main,
+                        build.off,
+                        build.head,
+                        build.armor,
+                        build.shoe,
+                        build.cape,
+                    ].forEach((itemName) => {
+                        if (!itemName) return;
+                        const id = items[itemName];
+                        if (priceMap[id]) {
+                            totalCost += priceMap[id];
+                        } else {
+                            unknown = true;
+                        }
+                    });
+
+                    const costElement = document.getElementById(
+                        `cost-${index}`,
+                    );
+                    if (costElement) {
+                        costElement.classList.remove(
+                            "loading",
+                            "loading-text",
+                        );
+                        if (totalCost > 0) {
+                            const formatted =
+                                totalCost > 1000000
+                                    ? (totalCost / 1000000).toFixed(2) + "M"
+                                    : (totalCost / 1000).toFixed(0) + "K";
+                            costElement.textContent = formatted + " Silver";
+                            costElement.classList.remove("unknown");
+                        } else {
+                            costElement.textContent = "Unknown";
+                            costElement.classList.add("unknown");
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error("Failed to fetch prices:", error);
+                // Fetch builds to update all price elements with error state
+                try {
+                    const buildsResponse = await fetch('/api/builds');
+                    const builds = await buildsResponse.json();
+                    builds.forEach((_, index) => {
+                        const costElement = document.getElementById(
+                            `cost-${index}`,
+                        );
+                        if (costElement) {
+                            costElement.classList.remove(
+                                "loading",
+                                "loading-text",
+                            );
+                            costElement.classList.add("unknown");
+                            costElement.textContent = "Unavailable";
+                        }
+                    });
+                } catch (e) {
+                    console.error("Failed to fetch builds for error handling:", e);
+                }
+            }
+        }
+
+        // Initial data loading
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load initial builds
+            htmx.ajax('GET', '/filtered-builds?type=all', {
+                target: '#buildGrid',
+                swap: 'innerHTML'
+            });
+
+            // Update count
+            fetch('/api/builds/count?type=all')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('count-display').textContent = data.count;
+                });
+
+            // Fetch prices after builds load
+            setTimeout(() => {
+                fetchPrices();
+            }, 500);
+        });
+
+        // Update count display
+        window.updateCount = function () {
+            const grid = document.getElementById('buildGrid');
+            const countDisplay = document.getElementById('count-display');
+            const buildCards = grid.querySelectorAll('.build-card');
+            countDisplay.textContent = buildCards.length;
+        };
+    </script>
+</body>
+
+</html>
